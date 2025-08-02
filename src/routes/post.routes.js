@@ -1,0 +1,18 @@
+const express = require("express")
+const { model } = require("mongoose")
+const authMiddleware = require("../middlewares/auth.middleware")
+const multer = require("multer")
+const { createPostController } = require("../controller/post.controller")
+
+
+const upload = multer({ storage: multer.memoryStorage() })
+
+const router = express.Router()
+//  POST /api/posts [protected] {image-file}
+router.post('/',
+    authMiddleware,
+    upload.single('image'),
+    createPostController
+)
+
+module.exports = router
